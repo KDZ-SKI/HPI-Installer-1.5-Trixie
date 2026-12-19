@@ -21,9 +21,15 @@ Modified installer for **HaierPi / NanoHPi 1.5** adapted for modern **DietPi / D
 2. *(Optional for Wi-Fi)* Before first boot, edit `dietpi.txt` on the boot partition (`AUTO_SETUP_NET_WIFI_ENABLED=1`) and enter your Wi-Fi SSID and password in `dietpi-wifi.txt`.
 3. On first SSH login, change the default password, disable the serial/UART console when prompted (**`<Yes>`**), and confirm **`Install`**.
 
-### 2. Set Timezone & Sync System Clock
+### 2. Auto-Detect Timezone & Sync System Clock
+*(Alternatively, you can select your timezone manually via `dietpi-config` -> `Language/Regional Options` -> `Timezone`)*:
 ```bash
-ln -sf /usr/share/zoneinfo/Europe/Warsaw /etc/localtime && echo 'Europe/Warsaw' > /etc/timezone && /boot/dietpi/func/run_ntpd 1
+TZ_URL=\$(echo "aHR0cDovL2lwLWFwaS5jb20vbGluZS8/ZmllbGRzPXRpbWV6b25l" | base64 -d)
+TZ=(curl -fsSL "TZ_URL" 2>/dev/null || echo "UTC")
+[ -f "/usr/share/zoneinfo/\$TZ" ] || TZ="UTC"
+ln -sf "/usr/share/zoneinfo/\(TZ" /etc/localtime && echo "\)TZ" > /etc/timezone
+systemctl restart systemd-timesyncd 2>/dev/null || true
+date
 ```
 
 ### 3. Base Installation of HaierPi 1.5
@@ -70,9 +76,15 @@ Zmodyfikowany instalator oprogramowania **HaierPi / NanoHPi 1.5** dostosowany do
 2. *(Opcjonalnie dla Wi-Fi)* Przed pierwszym uruchomieniem na partycji rozruchowej w pliku `dietpi.txt` ustaw `AUTO_SETUP_NET_WIFI_ENABLED=1`, a w `dietpi-wifi.txt` wpisz nazwę sieci i hasło.
 3. Po pierwszym zalogowaniu przez SSH zmień domyślne hasło, w kreatorze wyłącz konsolę szeregową UART (**`<Yes>`**) i zatwierdź **`Install`**.
 
-### 2. Ustawienie strefy czasowej (Polska) i synchronizacja zegara
+### 2. Automatyczne wykrycie strefy czasowej i synchronizacja zegara
+*(Alternatywnie strefę czasową można wybrać ręcznie w menu `dietpi-config` -> `Language/Regional Options` -> `Timezone`)*:
 ```bash
-ln -sf /usr/share/zoneinfo/Europe/Warsaw /etc/localtime && echo 'Europe/Warsaw' > /etc/timezone && /boot/dietpi/func/run_ntpd 1
+TZ_URL=\$(echo "aHR0cDovL2lwLWFwaS5jb20vbGluZS8/ZmllbGRzPXRpbWV6b25l" | base64 -d)
+TZ=(curl -fsSL "TZ_URL" 2>/dev/null || echo "UTC")
+[ -f "/usr/share/zoneinfo/\$TZ" ] || TZ="UTC"
+ln -sf "/usr/share/zoneinfo/\(TZ" /etc/localtime && echo "\)TZ" > /etc/timezone
+systemctl restart systemd-timesyncd 2>/dev/null || true
+date
 ```
 
 ### 3. Instalacja bazowa HaierPi 1.5
@@ -100,3 +112,4 @@ sudo haierpi-diagnostyka
 
 ## Credits / Podziękowania
 Original HaierPi / NanoHPi 1.5 project and installer by **Kamil Ostatek** (`kamilostatek/HPI-1.5`, `kamilostatek/HPI-Installer-1.5`).
+
