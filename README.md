@@ -15,16 +15,15 @@ Download the pre-configured `.img.gz` image directly from the **[Releases](../..
 | Image File | Architecture | Compatible Boards | Minimum SD Card |
 | :--- | :--- | :--- | :--- |
 | **`NanoHPi-1.5-Trixie-RPi-ARMv8.img.gz`** | **64-bit (`ARMv8`)** | **Raspberry Pi Zero 2 W**, **RPi 3B / 3B+**, **RPi 4B** | **8 GB** (16 GB recommended) |
-| **`NanoHPi-1.5-Trixie-RPiZeroW-ARMv6.img.gz`** | **32-bit (`ARMv6`)** | **Raspberry Pi Zero W (1st gen)**, **RPi Zero WH**, **RPi 1 / 2** *(also runs on Zero 2 W / 3 / 4)* | **8 GB** (16 GB recommended) |
+| **`NanoHPi-1.5-Trixie-RPiZeroW-ARMv6.img.gz`** | **32-bit (`ARMv6`)** | **Raspberry Pi Zero W (1st gen)**, **RPi Zero WH**, **RPi 1B+ / 2B** *(also runs on Zero 2 W / 3 / 4)* | **8 GB** (16 GB recommended) |
 
 ### 2. Flash & Connect Wi-Fi
 1. Flash the downloaded `.img.gz` file onto a microSD card using **[balenaEtcher](https://balena.io)** or **[Raspberry Pi Imager](https://raspberrypi.com)** (no manual unpacking needed).
 2. Insert the SD card into your Raspberry Pi, power it on, and wait **60–90 seconds**.
-3. Connect your phone or computer to the Wi-Fi hotspot created by the device:
-   * **SSID:** `NanoHPi-Setup`
-   * **Password:** `nanohpi1234`
-4. A configuration page will open automatically (or navigate to **`http://192.168.4.1`**). Select your home Wi-Fi network, enter your password, and click **Zapisz i połącz** (*Save & Connect*).
-   * *(The 64-bit `ARMv8` image displays the exact router-assigned IP address right on screen before rebooting.)*
+3. Connect your phone or computer to the open Wi-Fi hotspot created by the device (no password required):
+   * **SSID:** `NanoHPi-Setup` *(open network)*
+4. The configuration page will open automatically (or navigate to **`http://192.168.4.1`**). Select your home Wi-Fi network, enter your password, and click **Zapisz i połącz** (*Save & Connect*).
+   * *(The 64-bit `ARMv8` image displays the exact router-assigned IP address right on screen before rebooting. On RPi 1B+/2B connected via Ethernet cable, the dashboard starts immediately without creating a hotspot.)*
 5. Switch back to your home Wi-Fi and wait **2–3 minutes** for the device to reboot and start NanoHPi.
 
 ### 3. Default Credentials & Access
@@ -50,28 +49,29 @@ Download the pre-configured `.img.gz` image directly from the **[Releases](../..
 1. **Prepare DietPi OS:** Flash **DietPi** onto your microSD card (use **ARMv8** for RPi Zero 2 W / RPi 3 / RPi 4). On first SSH login, disable the serial/UART console when prompted (**`<Yes>`**) and confirm **`Install`**.
 2. **Auto-Detect Timezone & Sync System Clock:**
    ```bash
-   TZ_URL=\$(echo "aHR0cDovL2lwLWFwaS5jb20vbGluZS8/ZmllbGRzPXRpbWV6b25l" | base64 -d)
-   TZ=\((curl -fsSL "\)TZ_URL" 2>/dev/null || echo "UTC")
-   [ -f "/usr/share/zoneinfo/\$TZ" ] || TZ="UTC"
-   ln -sf "/usr/share/zoneinfo/\(TZ" /etc/localtime && echo "\)TZ" > /etc/timezone
+   TZ_URL=$(echo "aHR0cDovL2lwLWFwaS5jb20vbGluZS8/ZmllbGRzPXRpbWV6b25l" | base64 -d)
+   TZ=$(curl -fsSL "$TZ_URL" 2>/dev/null || echo "UTC")
+   [ -f "/usr/share/zoneinfo/$TZ" ] || TZ="UTC"
+   ln -sf "/usr/share/zoneinfo/$TZ" /etc/localtime && echo "$TZ" > /etc/timezone
    systemctl restart systemd-timesyncd 2>/dev/null || true
    date
    ```
 3. **Base Installation of HaierPi 1.5:**
    ```bash
-   URL=\$(echo "aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0tEWi1TS0kvSFBJLUluc3RhbGxlci0xLjUtVHJpeGllL21haW4vaW5zdGFsbC5zaA==" | base64 -d)
-   curl -fsSL "\$URL" | sudo bash
+   URL=$(echo "aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0tEWi1TS0kvSFBJLUluc3RhbGxlci0xLjUtVHJpeGllL21haW4vaW5zdGFsbC5zaA==" | base64 -d)
+   curl -fsSL "$URL" | sudo bash
    ```
    * Select **`1` (Full installation)** -> **`2` (Raspberry Pi Zero / Zero 2 / 2 / 3 / 4)** (or `1` for NanoPi NEO), save the generated password, and reboot (**`T`**).
 4. **Update to the Latest Upstream Release (e.g., `alpha10`):**
    ```bash
-   URL=\$(echo "aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2thbWlsb3N0YXRlay9IUEktMS41L21haW4vaW5zdGFsbF9hbHBoYTEwLnNo" | base64 -d)
-   curl -fsSL "\$URL" | sudo bash
+   URL=$(echo "aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2thbWlsb3N0YXRlay9IUEktMS41L21haW4vaW5zdGFsbF9hbHBoYTEwLnNo" | base64 -d)
+   curl -fsSL "$URL" | sudo bash
    ```
 5. **Offline Hardware Diagnostics (Optional):**
    ```bash
    sudo haierpi-diagnostyka
    ```
+
 ---
 
 # [PL] HPI-Installer 1.5 oraz gotowe obrazy SD (Debian Trixie / Bookworm + `libgpiod` v2.x)
@@ -89,16 +89,15 @@ Pobierz gotowy plik `.img.gz` bezpośrednio z zakładki **[Releases](../../relea
 | Plik obrazu | Architektura | Kompatybilne modele Raspberry Pi | Minimalna karta SD |
 | :--- | :--- | :--- | :--- |
 | **`NanoHPi-1.5-Trixie-RPi-ARMv8.img.gz`** | **64-bit (`ARMv8`)** | **Raspberry Pi Zero 2 W**, **RPi 3B / 3B+**, **RPi 4B** | **8 GB** (zalecane 16 GB) |
-| **`NanoHPi-1.5-Trixie-RPiZeroW-ARMv6.img.gz`** | **32-bit (`ARMv6`)** | **Raspberry Pi Zero W (1. gen.)**, **RPi Zero WH**, **RPi 1 / 2** *(działa też na Zero 2 W / 3 / 4)* | **8 GB** (zalecane 16 GB) |
+| **`NanoHPi-1.5-Trixie-RPiZeroW-ARMv6.img.gz`** | **32-bit (`ARMv6`)** | **Raspberry Pi Zero W (1. gen.)**, **RPi Zero WH**, **RPi 1B+ / 2B** *(działa też na Zero 2 W / 3 / 4)* | **8 GB** (zalecane 16 GB) |
 
 ### 2. Nagranie obrazu i pierwsze połączenie Wi-Fi
 1. Nagraj pobrany plik `.img.gz` na kartę microSD programem **[balenaEtcher](https://balena.io)** lub **[Raspberry Pi Imager](https://raspberrypi.com)** *(nie trzeba go wcześniej rozpakowywać)*.
 2. Włóż kartę do Raspberry Pi, podłącz zasilanie i odczekaj **60–90 sekund**.
-3. Na telefonie lub komputerze połącz się z siecią Wi-Fi utworzoną przez urządzenie:
-   * **Nazwa sieci (SSID):** `NanoHPi-Setup`
-   * **Hasło Wi-Fi:** `nanohpi1234`
+3. Na telefonie lub komputerze połącz się z otwartą siecią Wi-Fi utworzoną przez urządzenie (bez hasła):
+   * **Nazwa sieci (SSID):** `NanoHPi-Setup` *(sieć otwarta)*
 4. Strona konfiguracji otworzy się automatycznie (lub wpisz w przeglądarce **`http://192.168.4.1`**). Wybierz domową sieć Wi-Fi, podaj hasło i kliknij **Zapisz i połącz**.
-   * *(Wersja 64-bit `ARMv8` wyświetla dodatkowo na ekranie dokładny adres IP przydzielony przez router przed restartem).*
+   * *(Wersja 64-bit `ARMv8` wyświetla dodatkowo na ekranie dokładny adres IP przydzielony przez router przed restartem. Na RPi 1B+/2B podłączonych kablem Ethernet panel startuje od razu bez tworzenia hotspotu).*
 5. Przełącz telefon/komputer na domową sieć Wi-Fi i odczekaj **2–3 minuty**, aż Raspberry Pi zrestartuje się i uruchomi usługę NanoHPi.
 
 ### 3. Domyślne dane logowania i dostęp
@@ -124,22 +123,22 @@ Pobierz gotowy plik `.img.gz` bezpośrednio z zakładki **[Releases](../../relea
 1. **Przygotowanie systemu DietPi:** Wgraj obraz **DietPi** na kartę microSD (dla RPi Zero 2 W / RPi 3 / RPi 4 wybierz **ARMv8**). Po pierwszym zalogowaniu przez SSH w kreatorze wyłącz konsolę szeregową UART (**`<Yes>`**) i zatwierdź **`Install`**.
 2. **Automatyczne wykrycie strefy czasowej i synchronizacja zegara:**
    ```bash
-   TZ_URL=\$(echo "aHR0cDovL2lwLWFwaS5jb20vbGluZS8/ZmllbGRzPXRpbWV6b25l" | base64 -d)
-   TZ=\((curl -fsSL "\)TZ_URL" 2>/dev/null || echo "UTC")
-   [ -f "/usr/share/zoneinfo/\$TZ" ] || TZ="UTC"
-   ln -sf "/usr/share/zoneinfo/\(TZ" /etc/localtime && echo "\)TZ" > /etc/timezone
+   TZ_URL=$(echo "aHR0cDovL2lwLWFwaS5jb20vbGluZS8/ZmllbGRzPXRpbWV6b25l" | base64 -d)
+   TZ=$(curl -fsSL "$TZ_URL" 2>/dev/null || echo "UTC")
+   [ -f "/usr/share/zoneinfo/$TZ" ] || TZ="UTC"
+   ln -sf "/usr/share/zoneinfo/$TZ" /etc/localtime && echo "$TZ" > /etc/timezone
    systemctl restart systemd-timesyncd 2>/dev/null || true
    date
    ```
 3. **Instalacja bazowa HaierPi 1.5:**
    ```bash
-   URL=\$(echo "aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0tEWi1TS0kvSFBJLUluc3RhbGxlci0xLjUtVHJpeGllL21haW4vaW5zdGFsbC5zaA==" | base64 -d)
-   curl -fsSL "\$URL" | sudo bash
+   URL=$(echo "aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0tEWi1TS0kvSFBJLUluc3RhbGxlci0xLjUtVHJpeGllL21haW4vaW5zdGFsbC5zaA==" | base64 -d)
+   curl -fsSL "$URL" | sudo bash
    ```
    * Wybierz **`1` (Pełna instalacja)** -> **`2` (Raspberry Pi Zero / Zero 2 / 2 / 3 / 4)** (lub `1` dla NanoPi NEO), zapisz wygenerowane hasło i potwierdź restart (**`T`**).
 4. **Aktualizacja do najnowszej wersji (np. `alpha10`):**
    ```bash
-   URL=\$(echo "aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2thbWlsb3N0YXRlay9IUEktMS41L21haW4vaW5zdGFsbF9hbHBoYTEwLnNo" | base64 -d)
+   URL=$(echo "aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2thbWlsb3N0YXRlay9IUEktMS41L21haW4vaW5zdGFsbF9hbHBoYTEwLnNo" | base64 -d)
    curl -fsSL "\$URL" | sudo bash
    ```
 5. **Diagnostyka offline (opcjonalnie):**
@@ -151,4 +150,5 @@ Pobierz gotowy plik `.img.gz` bezpośrednio z zakładki **[Releases](../../relea
 
 ## Credits / Podziękowania
 Original HaierPi / NanoHPi 1.5 project and installer by **Kamil Ostatek** (`kamilostatek/HPI-1.5`, `kamilostatek/HPI-Installer-1.5`).
+
 
