@@ -23,7 +23,8 @@ Download the pre-configured `.img.gz` image directly from the **[Releases](../..
 3. Connect your phone or computer to the open Wi-Fi hotspot created by the device (no password required):
    * **SSID:** `NanoHPi-Setup` *(open network)*
 4. The configuration page will open automatically (or navigate to **`http://192.168.4.1`**). Select your home Wi-Fi network, enter your password, and click **Zapisz i połącz** (*Save & Connect*).
-   * *(The 64-bit `ARMv8` image displays the exact router-assigned IP address right on screen before rebooting. On RPi 1B+/2B connected via Ethernet cable, the dashboard starts immediately without creating a hotspot.)*
+   * *(The 64-bit `ARMv8` image displays the exact router-assigned IP address right on screen before rebooting. On any board with an Ethernet port — RPi 1B+, 2B, 3, or 4 — connected via LAN cable, the dashboard starts immediately without creating a hotspot.)* *
+
 5. Switch back to your home Wi-Fi and wait **2–3 minutes** for the device to reboot and start NanoHPi.
 
 ### 3. Default Credentials & Access
@@ -46,7 +47,7 @@ Download the pre-configured `.img.gz` image directly from the **[Releases](../..
 * **Automatic Board Detection:** Added direct detection for **Raspberry Pi Zero / Zero 2 / 2 / 3 / 4** (alongside **NanoPi NEO**).
 
 ### Step-by-Step Manual Guide
-1. **Prepare DietPi OS:** Flash **DietPi** onto your microSD card (use **ARMv8** for RPi Zero 2 W / RPi 3 / RPi 4). On first SSH login, disable the serial/UART console when prompted (**`<Yes>`**) and confirm **`Install`**.
+1. 1. **Prepare DietPi OS:** Flash the official **DietPi** image for your board onto a microSD card (**ARMv8** for RPi Zero 2 W / RPi 3 / RPi 4, **ARMv6** for RPi Zero W 1st gen / RPi 1B+ / 2B, or the dedicated **NanoPi NEO** image). On first SSH login, disable the serial/UART console when prompted (**`<Yes>`**) and confirm **`Install`**.
 2. **Auto-Detect Timezone & Sync System Clock:**
    ```bash
    TZ_URL=$(echo "aHR0cDovL2lwLWFwaS5jb20vbGluZS8/ZmllbGRzPXRpbWV6b25l" | base64 -d)
@@ -97,7 +98,8 @@ Pobierz gotowy plik `.img.gz` bezpośrednio z zakładki **[Releases](../../relea
 3. Na telefonie lub komputerze połącz się z otwartą siecią Wi-Fi utworzoną przez urządzenie (bez hasła):
    * **Nazwa sieci (SSID):** `NanoHPi-Setup` *(sieć otwarta)*
 4. Strona konfiguracji otworzy się automatycznie (lub wpisz w przeglądarce **`http://192.168.4.1`**). Wybierz domową sieć Wi-Fi, podaj hasło i kliknij **Zapisz i połącz**.
-   * *(Wersja 64-bit `ARMv8` wyświetla dodatkowo na ekranie dokładny adres IP przydzielony przez router przed restartem. Na RPi 1B+/2B podłączonych kablem Ethernet panel startuje od razu bez tworzenia hotspotu).*
+   * *(Wersja 64-bit `ARMv8` wyświetla dodatkowo na ekranie dokładny adres IP przydzielony przez router przed restartem. Na płytkach z gniazdem Ethernet — RPi 1B+, 2B, 3 lub 4 — podłączonych kablem sieciowym panel startuje od razu bez tworzenia hotspotu).* *
+     
 5. Przełącz telefon/komputer na domową sieć Wi-Fi i odczekaj **2–3 minuty**, aż Raspberry Pi zrestartuje się i uruchomi usługę NanoHPi.
 
 ### 3. Domyślne dane logowania i dostęp
@@ -120,7 +122,7 @@ Pobierz gotowy plik `.img.gz` bezpośrednio z zakładki **[Releases](../../relea
 * **Automatyczne wykrywanie płytek:** Dodano bezpośrednie rozpoznawanie modeli **Raspberry Pi Zero / Zero 2 / 2 / 3 / 4** (obok **NanoPi NEO**).
 
 ### Instrukcja instalacji ręcznej krok po kroku
-1. **Przygotowanie systemu DietPi:** Wgraj obraz **DietPi** na kartę microSD (dla RPi Zero 2 W / RPi 3 / RPi 4 wybierz **ARMv8**). Po pierwszym zalogowaniu przez SSH w kreatorze wyłącz konsolę szeregową UART (**`<Yes>`**) i zatwierdź **`Install`**.
+1. 1. **Przygotowanie systemu DietPi:** Wgraj oficjalny obraz **DietPi** dopasowany do swojej płytki na kartę microSD (**ARMv8** dla RPi Zero 2 W / RPi 3 / RPi 4, **ARMv6** dla RPi Zero W 1. gen. / RPi 1B+ / 2B lub dedykowany obraz dla **NanoPi NEO**). Po pierwszym zalogowaniu przez SSH w kreatorze wyłącz konsolę szeregową UART (**`<Yes>`**) i zatwierdź **`Install`**.
 2. **Automatyczne wykrycie strefy czasowej i synchronizacja zegara:**
    ```bash
    TZ_URL=$(echo "aHR0cDovL2lwLWFwaS5jb20vbGluZS8/ZmllbGRzPXRpbWV6b25l" | base64 -d)
